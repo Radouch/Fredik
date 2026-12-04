@@ -39,4 +39,11 @@ jobs:
             echo 'A release for this tag already exists; leaving it unchanged.'
             exit 0
           fi
-          gh release create "$TAG" --verify-tag --title "Fredik $version" --notes-from-tag
+          ref=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG")
+          sha=$(jq -er '.object.sha' <<< "$ref")
+          if [[ $(jq -er '.object.type' <<< "$ref") == tag ]]; then
+            notes=$(gh api "repos/$GH_REPO/git/tags/$sha" --jq .message)
+          else
+            notes=$(gh api "repos/$GH_REPO/git/commits/$sha" --jq .message)
+          fi
+          gh release create "$TAG" --verify-tag --title "Fredik $version" --notes "$notes"
