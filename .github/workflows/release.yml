@@ -1,0 +1,49 @@
+name: Fredik release
+on:
+  push:
+    tags:
+      - 'fredik-v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing Fredik version tag (fredik-vX.Y.Z)
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || github.event.created == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: release-${{ inputs.tag || github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - name: Publish release from an existing version tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^fredik-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Expected a stable tag of the form fredik-vX.Y.Z.' >&2
+            exit 1
+          fi
+          version="${TAG#fredik-v}"
+          manifest=$(gh api --method GET "repos/$GH_REPO/contents/skin.json" -f "ref=refs/tags/$TAG" --jq .content | base64 --decode)
+          jq -e --arg version "$version" '.name == "Fredik" and .version == $version' <<< "$manifest" >/dev/null
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo 'A release for this tag already exists; leaving it unchanged.'
+            exit 0
+          fi
+          ref=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG")
+          sha=$(jq -er '.object.sha' <<< "$ref")
+          if [[ $(jq -er '.object.type' <<< "$ref") == tag ]]; then
+            notes=$(gh api "repos/$GH_REPO/git/tags/$sha" --jq .message)
+          else
+            notes=$(gh api "repos/$GH_REPO/git/commits/$sha" --jq .message)
+          fi
+          gh release create "$TAG" --verify-tag --title "Fredik $version" --notes "$notes"

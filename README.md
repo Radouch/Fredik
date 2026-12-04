@@ -5,7 +5,7 @@ created for [WikiSkripta](https://www.wikiskripta.eu) as **[Medik](https://www.m
 
 The main difference from the original Medik is the use of a custom SCSS file for styling, allowing you to customize Bootstrap variables. There are also changes to the footer layout and to the styling of the sidebar and search box.
 
-The skin targets _MediaWiki 1.43 and later_. Compatibility updates from the current Medik codebase have been incorporated for MediaWiki 1.44–1.46; testing on the exact MediaWiki version used in production is still recommended.
+Fredik 1.1.0 requires MediaWiki 1.43 or later and includes compatibility fixes for MediaWiki 1.47. Before upgrading a production wiki, test with the MediaWiki and extension versions you plan to deploy.
 
 > **WARNING**
 > This skin is rather a one‑off: there is no promise to develop it further (e.g., to keep it compatible with future MediaWiki releases).
@@ -14,7 +14,7 @@ The skin targets _MediaWiki 1.43 and later_. Compatibility updates from the curr
 
 ## Download
 
-Download the whole repository as a ZIP file and extract it to a folder on your machine or clone it using Git.
+Download the source ZIP or tarball from the [Fredik releases page](https://github.com/Radouch/Fredik/releases). Use [Fredik 1.0.0](https://github.com/Radouch/Fredik/releases/tag/fredik-v1.0.0) if you need the exact previous release.
 
 ## Customization
 

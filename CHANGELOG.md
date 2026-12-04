@@ -33,6 +33,7 @@
 - Raised the minimum supported MediaWiki version to 1.43.
 - Updated skin registration so ResourceLoader modules are declared by the skin.
 - Modernized MediaWiki API usage in the skin and template classes.
+- Fixed the Linker namespace casing for MediaWiki 1.47.
 - Added compatibility styling for MediaWiki 1.45+ heading markup.
 - Improved wrapping of page actions on narrow screens.
 - Removed ineffective `.margin-inline` CSS rules and added message box fallback styles.
