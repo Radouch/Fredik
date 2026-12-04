@@ -62,7 +62,7 @@ class FredikTemplate extends BaseTemplate {
 		if ( version_compare( MW_VERSION, '1.40', '>=' ) ) {
 			$this->templateParserClass = 'MediaWiki\\Html\\TemplateParser';
 			$this->htmlClass = 'MediaWiki\\Html\\Html';
-			$this->linkerClass = 'MediaWiki\\linker\\Linker';
+			$this->linkerClass = 'MediaWiki\\Linker\\Linker';
 		} else {
 			$this->templateParserClass = 'TemplateParser';
 			$this->htmlClass = 'Html';
