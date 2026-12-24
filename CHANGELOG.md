@@ -38,3 +38,7 @@
 - Improved wrapping of page actions on narrow screens.
 - Removed ineffective `.margin-inline` CSS rules and added message box fallback styles.
 - Updated compatibility and license documentation.
+
+## 1.1.1
+
+- Keep the page Actions and Tools menus inside the viewport on narrow screens and wrap long labels.

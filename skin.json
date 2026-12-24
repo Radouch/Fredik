@@ -1,7 +1,7 @@
 {
 	"name": "Fredik",
 	"namemsg": "skinname-fredik",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"author": "Radek Svítil (original author of Medik: Petr Kajzar)",
 	"url": "https://www.mediawiki.org/wiki/Skin:Fredik",
 	"description": "Simple and clean skin based on the Bootstrap library",

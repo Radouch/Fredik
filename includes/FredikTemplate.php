@@ -197,7 +197,7 @@ class FredikTemplate extends BaseTemplate {
 
 		$html .= $this->htmlClass::rawElement(
 			'div',
-			[ 'class' => 'd-flex flex-row flex-wrap' ],
+			[ 'class' => 'd-flex flex-row flex-wrap fredik-page-actions' ],
 			$this->getPortlet(
 				'namespaces',
 				$this->data['content_navigation']['namespaces'],
@@ -238,7 +238,7 @@ class FredikTemplate extends BaseTemplate {
 				) .
 				$this->htmlClass::rawElement(
 					'div',
-					[ 'class' => 'dropdown-menu dropdown-menu dropdown-menu-end' ],
+					[ 'class' => 'dropdown-menu dropdown-menu-end' ],
 					$this->getPortlet(
 						'tb',
 						$this->data['sidebar']['TOOLBOX'],

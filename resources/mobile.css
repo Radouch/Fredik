@@ -111,6 +111,26 @@ aside .dropdown,
 	flex-wrap: wrap;
 }
 
+/* Anchor page menus to the whole toolbar, not to the narrow trigger. */
+.fredik-page-actions {
+	position: relative;
+}
+
+.fredik-page-actions > .dropdown {
+	position: static;
+}
+
+.fredik-page-actions > .dropdown > .dropdown-menu {
+	inset-inline: 0;
+	top: 100%;
+	min-width: 0;
+}
+
+.fredik-page-actions .dropdown-item {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
 /* Main content
    ========================================================================== */
 
